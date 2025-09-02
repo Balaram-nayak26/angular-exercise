@@ -1,0 +1,14 @@
+<div class="div">
+  <form>
+    <label for="date" style="margin-bottom: 10px">e.g 2025-08-30T10:00:00</label>
+    <br>
+    <input type="text" id="date" name="date" [(ngModel)]="date" placeholder="Enter the date" style="margin-bottom: 10px">
+    <div style="margin-bottom: 10px">
+      <button type="button" class="btn btn-primary me-3" (click)="showResult()"> Submit </button>
+      <button type="button" class="btn btn-secondary me-3 " (click)="resetResult()"> Reset </button>
+      <p style="margin-top: 10px;">Result</p>
+      <p id="showResult"> {{ submittedDate | relativeTime}} </p>
+    </div>
+
+  </form>
+</div>

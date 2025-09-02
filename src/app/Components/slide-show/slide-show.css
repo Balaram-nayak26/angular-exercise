@@ -1,0 +1,26 @@
+button {
+    margin: 0 5px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+    height: 20px;
+}
+
+.slideShow{
+    display: flex;
+    justify-content: center;
+    text-align: center; 
+    width: 200px; 
+    margin: auto;
+}
+
+#img{
+    width: auto; 
+    height: 200px;
+    border-radius: 8px;
+}

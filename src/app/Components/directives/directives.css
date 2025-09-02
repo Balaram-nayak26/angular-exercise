@@ -1,0 +1,38 @@
+.drag-box {
+  width: 120px;
+  height: 120px;
+  background-color: #4da6ff;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+.drag-box:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+.drop-zone {
+  width: 250px;
+  height: 250px;
+  border: 3px dashed #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.drop-zone.drag-over {
+  border-color: green;
+  background-color: #eaffea;
+}
+
+
+
+
+
+
