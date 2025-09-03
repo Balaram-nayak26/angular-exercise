@@ -8,6 +8,12 @@ export class RelativeTimePipe implements PipeTransform {
   transform(value: string | Date): string {
     if(!value) return '';
 
+    //handling incorrect values
+    const verifyEnteredDate = new Date(value);
+    if(isNaN(verifyEnteredDate.getTime())){
+      return `${value} is not a valid date, please enter a correct date`
+    }
+
     const date = new Date(value);
     const now = new Date();
     const diffMs = date.getTime() - now.getTime();
@@ -18,7 +24,6 @@ export class RelativeTimePipe implements PipeTransform {
     const days = Math.round(diffMs/ (1000 * 60 * 60 * 24));
 
     //past dates
-
     if (diffMs < 0){
       if (Math.abs(seconds) < 60){
         return 'just now';
@@ -32,7 +37,6 @@ export class RelativeTimePipe implements PipeTransform {
     }
 
     //future dates
-
     else {
       if(seconds < 60){
         return 'just now';
@@ -44,7 +48,5 @@ export class RelativeTimePipe implements PipeTransform {
         return `in ${days} day${days !== 1 ? 's' : ''}`;
       }
     }
-
   }
-
 }
